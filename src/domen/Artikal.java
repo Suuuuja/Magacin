@@ -1,5 +1,7 @@
 package domen;
 
+import java.util.Objects;
+
 public class Artikal {
 private String naziv;
 private int broj;
@@ -38,6 +40,26 @@ public Artikal(String naziv, int broj, String opis, int kolicina) {
 	this.broj = broj;
 	this.opis = opis;
 	this.kolicina = kolicina;
+}
+@Override
+public int hashCode() {
+	return Objects.hash(broj, kolicina, naziv, opis);
+}
+@Override
+public boolean equals(Object obj) {
+	if (this == obj)
+		return true;
+	if (obj == null)
+		return false;
+	if (getClass() != obj.getClass())
+		return false;
+	Artikal other = (Artikal) obj;
+	return broj == other.broj && kolicina == other.kolicina && Objects.equals(naziv, other.naziv)
+			&& Objects.equals(opis, other.opis);
+}
+@Override
+public String toString() {
+	return "Artikal [naziv=" + naziv + ", broj=" + broj + ", opis=" + opis + ", kolicina=" + kolicina + "]";
 }
 
 }
