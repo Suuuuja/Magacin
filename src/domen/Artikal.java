@@ -14,24 +14,36 @@ public String getNaziv() {
 	return naziv;
 }
 public void setNaziv(String naziv) {
+	if(naziv==null || naziv.isEmpty())
+		throw new IllegalArgumentException("unesite naziv");
+	else
 	this.naziv = naziv;
 }
 public int getBroj() {
 	return broj;
 }
 public void setBroj(int broj) {
+	if(broj<0)
+		throw new IllegalArgumentException("mora biti pozitivan broj");
+	else
 	this.broj = broj;
 }
 public String getOpis() {
 	return opis;
 }
 public void setOpis(String opis) {
+	if(opis==null || opis.isEmpty())
+		throw new IllegalArgumentException("unesite opis");
+	else
 	this.opis = opis;
 }
 public int getKolicina() {
 	return kolicina;
 }
 public void setKolicina(int kolicina) {
+	if(kolicina<0)
+		throw new IllegalArgumentException("kolicina ne moze biti negativna");
+	else
 	this.kolicina = kolicina;
 }
 public Artikal(String naziv, int broj, String opis, int kolicina) {

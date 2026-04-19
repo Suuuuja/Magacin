@@ -1,6 +1,6 @@
 package domen;
 
-import java.sql.Date;
+import java.util.Date;
 import java.util.Objects;
 
 public class KucnaHemija extends Artikal {
@@ -16,6 +16,10 @@ public Date getRokTrajanja() {
 }
 
 public void setRokTrajanja(Date rokTrajanja) {
+	
+	if(rokTrajanja.before(new Date()))
+		throw new IllegalArgumentException("mora biti datum u buducnosti");
+	else
 	this.rokTrajanja = rokTrajanja;
 }
 
